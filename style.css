@@ -1,0 +1,78 @@
+/* Shared stylesheet used by every page of Anil's portfolio */
+
+/* Customization 1: custom colour palette (indigo + coral) */
+:root {
+  --primary: #b9da58;
+  --primary-dark: #d74824;
+  --accent: #e1c929;
+  --bg: #da72e3;
+  --text: #1f2937;
+}
+
+/* Customization 2: custom typography (Georgia headings) + card hover effect */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  line-height: 1.6;
+}
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
+
+.site-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+}
+.site-header h1 { font-size: 2.8rem; margin: 0; }
+.site-header h3 { font-weight: normal; margin: 8px 0; }
+
+.site-nav { background-color: var(--primary-dark); color: #fff; }
+.site-nav a:hover { background-color: var(--accent) !important; color: #000 !important; }
+.site-nav a.active { background-color: var(--accent); color: #000; font-weight: bold; }
+
+.page-content { max-width: 1100px; }
+
+.card {
+  background: #fff;
+  border-left: 6px solid var(--primary);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(248, 3, 93, 0.12);
+  margin-bottom: 24px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18); }
+.card h2, .card h3 { color: var(--primary-dark); margin-top: 0; }
+.project-card { height: 100%; }
+
+.profile-photo {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid var(--accent);
+  max-width: 100%;
+}
+.full-photo { max-width: 100%; max-height: 520px; width: auto; height: auto; border-radius: 8px; }
+.caption { color: #dbdb3b; font-style: italic; }
+
+.skill-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.skill-list li {
+  background: var(--primary);
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 20px;
+}
+
+.btn { background-color: var(--primary); color: #48b6de; margin: 4px 4px 4px 0; }
+.btn:hover { background-color: var(--accent) !important; color: #000 !important; }
+
+fieldset { border: 1px solid #88c5a0; border-radius: 6px; margin-bottom: 16px; padding: 10px; }
+input, select, textarea { font-size: 16px; max-width: 100%; }
+
+.site-footer { background-color: #333; color: #fff; }
+
+/* Responsive tweaks for small screens */
+@media (max-width: 600px) {
+  .site-header h1 { font-size: 2rem; }
+  .page-content { padding: 8px !important; }
+}
